@@ -1,0 +1,24 @@
+{
+  "name": "Node.js with Docker",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:1-22-bookworm",
+
+  // ホストの Docker ソケットを共有
+  "runArgs": [
+    "--volume=/var/run/docker.sock:/var/run/docker.sock",
+    // ★ rootグループ(GID 0)を補助グループとして付与
+    "--group-add=0"
+  ],
+
+  // Docker CLI をコンテナ内に導入（dindとしては使わない）
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {
+      "version": "latest"
+    }
+  },
+
+  // 非rootユーザーで作業
+  "remoteUser": "node",
+
+  // 反映確認用（任意）：ユーザーの所属グループを表示
+  "postCreateCommand": "id"
+}
